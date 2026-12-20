@@ -1,0 +1,42 @@
+name: MobileDoasLib [Windows]
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+env:
+  SOLUTION_FILE_PATH: ./DMSpec.sln
+  # The GitHub runner only has Visual Studio 2026; the projects still target the VS2022 toolset (v143).
+  PLATFORM_TOOLSET: v145
+
+jobs:
+  build:
+    # Builds MobileDoasLib and its unit tests only. The MobileDOAS program and SpectrometersLib
+    # need the Ocean Optics OmniDriver SDK, which is not available on the GitHub runners.
+    runs-on: windows-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Release, Debug]
+        platform: [Win32, x64]
+
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        submodules: recursive
+
+    - name: Add MSBuild to PATH
+      uses: microsoft/setup-msbuild@v2
+      with:
+        vs-version: '[18.0,19.0)'
+
+    - name: Build
+      run: msbuild ${{env.SOLUTION_FILE_PATH}} -t:MobileDoasLibTest -m -p:Configuration=${{matrix.configuration}} -p:Platform=${{matrix.platform}} -p:PlatformToolset=${{env.PLATFORM_TOOLSET}}
+
+    - name: Run Tests
+      # Win32 builds go to <Configuration>/, x64 builds to x64/<Configuration>/
+      working-directory: ${{ matrix.platform == 'x64' && format('./x64/{0}', matrix.configuration) || format('./{0}', matrix.configuration) }}
+      run: ./MobileDoasLibTest.exe
