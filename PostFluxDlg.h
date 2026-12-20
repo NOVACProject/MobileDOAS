@@ -126,7 +126,6 @@ protected:
     afx_msg void OnUpdateViewShowColumnError(CCmdUI* pCmdUI);
 
     /** Updating the interface item 'reload log file' */
-    afx_msg void OnUpdateItemReloadLogFile(CCmdUI* pCmdUI);
 
     /** Updating the interface item 'calculate flux' */
     afx_msg void OnUpdateItemCalculateFlux(CCmdUI* pCmdUI);
@@ -162,7 +161,6 @@ protected:
     afx_msg void OnColumnGraphDecreaseLineWidth();
 
     /** */
-    afx_msg void OnReloadLogfile();
 
     /** Opens the re-evaluation dialog with the currently
             selected traverse */

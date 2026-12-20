@@ -3,7 +3,6 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
-//#include "DbSpec.h"
 #include "Evaluation.h"
 #include <iostream>
 #include <conio.h>
@@ -50,7 +49,6 @@ using namespace std;
 
 CEvaluation::CEvaluation()
 {
-    //  iNumSpec = 1;
     m_lowPassFiltering = 0;
 
     m_subtractDarkFromSky = true;
@@ -313,8 +311,6 @@ void CEvaluation::Evaluate(const double* darkSpectrum, const double* skySpectrum
         //    normally fail when there are linear dependecies in the matrix respectrively you have linear
         //    dependencies in your reference spectrum. Eg. you tried to fit the same reference spectrum twice at once.
         e.ReportError();
-        //  std::cout << "Failed: " << ++iFalseCount << std::endl;
-        //  std::cout << "Steps: " << cFirstFit.GetNonlinearMinimizer().GetFitSteps() << " - Chi: " << cFirstFit.GetNonlinearMinimizer().GetChiSquare() << std::endl;
         MessageBox(NULL, TEXT("fit exception"), TEXT("notice"), MB_OK);
     }
 
@@ -402,14 +398,6 @@ BOOL CEvaluation::ReadRefList(CString* refFileList, int iNumFile, int sumChn)
     }
 
     return TRUE;
-}
-
-void CEvaluation::SetParameters(int fitLow, int fitHigh, int polynomOrder, int lowPassFilter)
-{
-    m_window.fitLow = fitLow;
-    m_window.fitHigh = fitHigh;
-    m_window.polyOrder = polynomOrder;
-    this->m_lowPassFiltering = lowPassFilter;
 }
 
 /** Sets the fit window to use */

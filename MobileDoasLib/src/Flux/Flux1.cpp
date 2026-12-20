@@ -44,7 +44,6 @@ CFlux::CFlux()
     m_windAngle = 210;
     plumeWidth = 0;
     traverseLength = 0;
-    spectraInPlume = 0;
 
     fCreateAdditionalLog = false;
 }
@@ -166,7 +165,6 @@ long CFlux::ReadLogFile(std::string filePath, std::string fileName, long fileInd
         f = fopen((filePath + std::string("\\") + fileName).c_str(), "r");
         if (nullptr == f)
         {
-            // MessageBox(NULL, TEXT("Can not read log file"), TEXT("Error"), MB_OK);
             return 0;
         }
     }
@@ -216,9 +214,6 @@ long CFlux::ReadLogFile(std::string filePath, std::string fileName, long fileInd
 
         if (n == MAX_TRAVERSELENGTH)
         {
-            // CString message;
-            // message.Format("Traverses longer than %d data points cannot be read fully. Reading stopped at datapoint %d.", MAX_TRAVERSELENGTH, MAX_TRAVERSELENGTH);
-            // MessageBox(NULL, message, "Too long traverse", MB_OK);
             break;
         }
     }
@@ -361,13 +356,11 @@ long CFlux::GetDynamicRange()
     return m_traverse[m_curTraverse]->m_dynRange;
 }
 
-void CFlux::SetParams(double pSpeed, double pAngle, double pLat, double pLon, long pLowIndex, long pHighIndex,
+void CFlux::SetParams(double pSpeed, double pAngle, double /*pLat*/, double /*pLon*/, long pLowIndex, long pHighIndex,
                       double pOffset)
 {
     m_windSpeed = pSpeed;
     m_windAngle = pAngle;
-    m_srcLatitude = pLat * DEGREETORAD;
-    m_srcLongitude = pLon * DEGREETORAD;
     m_traverse[m_curTraverse]->m_lowIndex = pLowIndex;
     m_traverse[m_curTraverse]->m_highIndex = pHighIndex;
     m_traverse[m_curTraverse]->m_Offset = pOffset;
@@ -399,14 +392,12 @@ int CFlux::ReadSettingFile(std::string filename, long /*fileIndex*/, int& nChann
 
     char msg[200];
     nChannels = 1;
-    m_lastRefFileNum = 0;
 
     int result = 0;
     FILE* fil = fopen(filename.c_str(), "r");
     if (fil < (FILE*)1)
     {
         sprintf(msg, "Could not open file %s", filename.c_str());
-        // MessageBox(NULL, msg, TEXT("Error"), MB_OK);
         return 0;
     }
 
@@ -449,24 +440,6 @@ int CFlux::ReadSettingFile(std::string filename, long /*fileIndex*/, int& nChann
             {
                 pt = strstr(txt, "=");
                 sscanf(&pt[1], "%ld", &m_lastFitTo);
-            }
-
-            if (pt = strstr(txt, "REFFILE="))
-            {
-                char buffer[4096];
-                pt = strstr(txt, "=");
-                if (0 < sscanf(&pt[1], "%4095s", &buffer))
-                {
-                    char* lastBackslash = strrchr(buffer, '\\');
-                    if (lastBackslash == nullptr)
-                    {
-                        m_lastRefFile[m_lastRefFileNum++] = buffer;
-                    }
-                    else
-                    {
-                        m_lastRefFile[m_lastRefFileNum++] = lastBackslash + 1;
-                    }
-                }
             }
 
             if (pt = strstr(txt, "VERSION="))
@@ -588,14 +561,6 @@ int CFlux::ReadSettingFile(std::string filename, long /*fileIndex*/, int& nChann
     }
 
     return result;
-}
-
-void CFlux::Reset()
-{
-    /*  memset((void*)columnArray, 0, sizeof(double)*2*65536);
-        memset((void*)latArray, 0, sizeof(double)*2*65536);
-        memset((void*)longitude, 0, sizeof(double)*2*65536);
-      memset((void*)altArray, 0, sizeof(double)*2*65536);*/
 }
 
 bool CFlux::hasValidGPS(int file)
@@ -866,7 +831,6 @@ void CFlux::InterpolateWindField(int layer)
 
     if (nPoints < tr->m_recordNum)
     {
-        // MessageBox(NULL, "Failed to interpolate all points in the traverse", "Error", MB_OK);
         return;
     }
 

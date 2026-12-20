@@ -741,9 +741,6 @@ int CReEvalSettingsFileHandler::Parse_ShiftOrSqueeze(const CString& label, novac
         else if (pt = strstr(szToken, "free"))
         {
             option = novac::SHIFT_TYPE::SHIFT_FREE;
-            //}else if(pt = strstr(szToken, "limit")){
-            //  sscanf(szToken, "limit from %lf to %lf", &lowValue, &highValue);
-            //  option = Evaluation::SHIFT_LIMIT;
         }
         else if (pt = strstr(szToken, "link"))
         {

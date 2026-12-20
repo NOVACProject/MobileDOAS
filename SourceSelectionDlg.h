@@ -37,7 +37,6 @@ public:
     CString m_selectedSite;
     double m_selectedLat;
     double m_selectedLon;
-    double m_selectedAlt;
 
 protected:
     virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support

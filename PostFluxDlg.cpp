@@ -121,7 +121,6 @@ BEGIN_MESSAGE_MAP(CPostFluxDlg, CDialog)
     // Opening a evaluation-log
     ON_BN_CLICKED(IDC_BTNCHOOSEFILE, OnBtnOpenLogFile)
     ON_COMMAND(ID_FILE_OPENLOGFILE, OnBtnOpenLogFile)
-    ON_COMMAND(ID_RELOAD_LOGFILE, OnReloadLogfile)
 
     ON_BN_CLICKED(IDC_CALC, OnCalculateFlux)
     ON_BN_CLICKED(IDC_BTNFOR, OnBtnfor)
@@ -182,7 +181,6 @@ BEGIN_MESSAGE_MAP(CPostFluxDlg, CDialog)
     ON_UPDATE_COMMAND_UI(ID_VIEW_SHOWVSTIME, OnUpdateViewShowVsTime)
     ON_UPDATE_COMMAND_UI(ID_VIEW_SHOWVSDISTANCETRAVELLED, OnUpdateViewShowVsDistance)
     ON_UPDATE_COMMAND_UI(ID_VIEW_SHOWVSMEASUREMENTNUMBER, OnUpdateViewShowVsNumber)
-    ON_UPDATE_COMMAND_UI(ID_RELOAD_LOGFILE, OnUpdateItemReloadLogFile)
     ON_UPDATE_COMMAND_UI(IDC_CALC, OnUpdateItemCalculateFlux)
     ON_UPDATE_COMMAND_UI(IDC_BTNROUTE, OnUpdateItemShowRouteDlg)
     ON_UPDATE_COMMAND_UI(155, OnUpdateItemReEvaluateTraverse)
@@ -324,30 +322,6 @@ int CPostFluxDlg::OpenLogFile(CString& filename, CString& filePath)
     OnChangeSelectedFile();
 
     return 0;
-}
-
-/* when the user has selected the menu item 'Reload This Log File' */
-void CPostFluxDlg::OnReloadLogfile()
-{
-    //CString filePath, fileName;
-    //m_flux->GetCurrentFileName(filePath); // get the full path and filename of the file
-
-    //int fileType = m_flux->ReadSettingFile(filePath, m_flux->m_curTraverse);
-    //if(fileType != 1){
-    // MessageBox(TEXT("The file is not evaluation log file with right format.\nPlease choose a right file"),NULL,MB_OK);
-    // return;
-    //}
-
-    //int stringIndex = filePath.ReverseFind('\\');
-    //if(stringIndex != -1)
-    //  fileName.Format(filePath.Right(strlen(filePath) - stringIndex - 1));
-    //filePath.Format(filePath.Left(stringIndex));
-
-    //if(0 == m_flux->ReadLogFile(filePath, fileName, m_flux->m_curTraverse)){
-    //  MessageBox(TEXT("That file is empty"));
-    //  return;
-    //}
-    //OnChangeSelectedFile();
 }
 
 /* When the button 'Flux=' has been pressed, calculate the flux */
@@ -714,7 +688,6 @@ void CPostFluxDlg::ShowPlumeCenter()
     strMaxwd.Format("Max Center\t%.2f", maxBuf[3]);
     strAvwd.Format("Average Center\t%.2f", avBuf[3]);
 
-    //if(UpdateData(TRUE))
     {
         this->SetDlgItemText(IDC_MAXWD, strMaxwd);
         this->SetDlgItemText(IDC_AVWD, strAvwd);
@@ -1361,17 +1334,6 @@ void CPostFluxDlg::OnUpdateMenuItemCreateAdditionalLogFile(CCmdUI* pCmdUI)
     }
 }
 
-void CPostFluxDlg::OnUpdateItemReloadLogFile(CCmdUI* pCmdUI)
-{
-    if (m_recordNumber > 0)
-    {
-        pCmdUI->Enable(TRUE);
-    }
-    else
-    {
-        pCmdUI->Enable(FALSE);
-    }
-}
 void CPostFluxDlg::OnUpdateItemCalculateFlux(CCmdUI* pCmdUI)
 {
     if (m_recordNumber > 0)

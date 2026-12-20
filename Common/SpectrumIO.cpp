@@ -155,7 +155,6 @@ int CSpectrumIO::readSTDFile(CString filename, CSpectrum* curSpec)
     /* The site is ignored */
     if ((0 == fgets(tmpStr, 1024, f)) && (0 == strstr(tmpStr, "SITE")))
     {
-        //  if(0 == fscanf(f, "SITE %s\n", tmpStr)){
         fclose(f);
         return 1;
     }
@@ -279,7 +278,6 @@ int CSpectrumIO::readTextFile(CString filename, CSpectrum* curSpec)
 
     curSpec->scans = 1;
 
-    //  fclose(f);
     return 0;
 }
 
@@ -310,7 +308,6 @@ bool CSpectrumIO::WriteStdFile(const CString& fileName, const CSpectrum& spectru
     fprintf(f, "%s\n", spectrum.spectrometerModel);  /* The name of the spectrometer */
     fprintf(f, "%s\n", spectrum.spectrometerSerial);
     fprintf(f, "%s\n", spectrum.date.c_str());
-    //fprintf(f, "%02d.%02d.%02d\n", spectrum.date[2], spectrum.date[1], spectrum.date[0]);
     fprintf(f, "%02d:%02d:%02d\n", spectrum.startTime[0], spectrum.startTime[1], spectrum.startTime[2]);
     fprintf(f, "%02d:%02d:%02d\n", spectrum.stopTime[0], spectrum.stopTime[1], spectrum.stopTime[2]);
     fprintf(f, "0.0\n");
@@ -328,50 +325,28 @@ bool CSpectrumIO::WriteStdFile(const CString& fileName, const CSpectrum& spectru
         double average = spectrum.GetAverage();
 
         fprintf(f, "Altitude = %.1lf\n", spectrum.altitude);
-        //fprintf(f, "Author = \"\"\n");
         fprintf(f, "Average = %.1f\n", average);
-        //fprintf(f, "AzimuthAngle = 0\n");
         if (!std::isnan(spectrum.course))
         {
             fprintf(f, "Course = %.1lf\n", spectrum.course);
         }
-        //fprintf(f, "Delta = 0\n");
-        //fprintf(f, "DeltaRel = 0\n");
-        //fprintf(f, "Deviation = 0\n");
-        //fprintf(f, "Device = \"\"\n");
-        //fprintf(f, "ElevationAngle = 90\n");
         fprintf(f, "ExposureTime = %ld\n", spectrum.exposureTime);
         fprintf(f, "FileName = %s\n", fileName);
         fprintf(f, "FitHigh = %d\n", spectrum.fitHigh);
         fprintf(f, "FitLow = %d\n", spectrum.fitLow);
-        //fprintf(f, "Gain = 0\n");
         if (spectrum.gpsStatus.c_str() != "")
         {
             fprintf(f, "GPSStatus = %s\n", spectrum.gpsStatus.c_str());
         }
         fprintf(f, "IntegrationMethod = Average\n");
         fprintf(f, "Latitude = %.6lf\n", spectrum.lat);
-        //fprintf(f, "LightPath = 0\n");
-        //fprintf(f, "LightSource = \"\"\n");
         fprintf(f, "Longitude = %.6lf\n", spectrum.lon);
         fprintf(f, "Marker = %ld\n", spectrum.length / 2);
         fprintf(f, "MathHigh = %ld\n", spectrum.length - 1);
-        //fprintf(f, "MathLow = 0\n");
         fprintf(f, "Max = %.1lf\n", maxValue);
-        //fprintf(f, "MaxChannel = %ld\n", spectrum.length);
         fprintf(f, "Min = %.1lf\n", minValue);
-        //fprintf(f, "MinChannel = 0\n");
-        //fprintf(f, "MultiChannelCounter = 0\n");
         fprintf(f, "Name = \"%s\"\n", spectrum.name);
         fprintf(f, "NumScans = %ld\n", spectrum.scans);
-        //fprintf(f, "OpticalDensity = 0\n");
-        //fprintf(f, "OpticalDensityCenter = %ld\n", spectrum.length / 2);
-        //fprintf(f, "OpticalDensityLeft = 0\n");
-        //fprintf(f, "OpticalDensityRight = %ld\n", spectrum.length - 1);
-        //fprintf(f, "Pressure = 0\n");
-        //fprintf(f, "Remark = \"\"\n");
-        //fprintf(f, "ScanGeometry = 0\n"); //(DoasCore.Math.ScanGeometry)SAZ: 137.41237083135 SZA: 31.5085943481828 LAZ: 298.523110145623 LAZ: 129.285101310559 Date: 1/5/2007 10:35:07 Lat.: 0 Lon.: 0\n");
-        //fprintf(f, "ScanMax = 0\n");
         if (!std::isnan(spectrum.speed))
         {
             fprintf(f, "Speed = %.1lf\n", spectrum.speed);
@@ -384,7 +359,6 @@ bool CSpectrumIO::WriteStdFile(const CString& fileName, const CSpectrum& spectru
         {
             fprintf(f, "DetectorTemperature = %lf\n", spectrum.detectorTemperature);
         }
-        //fprintf(f, "Variance = 0\n");
     }
 
     fclose(f);

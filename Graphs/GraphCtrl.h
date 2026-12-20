@@ -378,9 +378,6 @@ protected:
     /** The number of decimals on the second y-axis */
     int m_nY2Decimals;
 
-    /** The number of decimals on the second x-axis */
-    int m_nX2Decimals;
-
     /** The position where the mouse-cursor is at the moment */
     CPoint m_cursorPosition;
 

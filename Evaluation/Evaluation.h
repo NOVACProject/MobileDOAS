@@ -5,7 +5,7 @@
 //////////////////////////////////////////////////////////////////////
 
 
-#include "../BasicMath.h"
+#include <SpectralEvaluation/Evaluation/BasicMath.h>
 #include "../FIT\Vector.h" // Added by ClassView
 
 #include "FitWindow.h"
@@ -41,9 +41,6 @@ public:
             @param sumChn               - the number of data points that we want to have in each file. */
     BOOL ReadRefList(CString* refFileList, int iNumFile, int sumChn);
 
-    // initialize the evaluation. Must be called before 'Evaluate' is called
-    void SetParameters(int fitLow, int fitHigh, int polynomOrder, int lowPassFilter = 0);
-
     /** Sets the fit window to use */
     void SetFitWindow(const CFitWindow& window);
 
@@ -68,7 +65,6 @@ public:
     // ----------------------- PUBLIC DATA -------------------------
     // -------------------------------------------------------------
 
-    CVector vYData[1];
     CVector vnYData[100];
 
     /** The fit window object, this defines the parameters for the fit */

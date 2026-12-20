@@ -11,8 +11,6 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
-// #define round(x) (x < 0 ? ceil((x)-0.5) : floor((x)+0.5))
-
 using namespace Graph;
 
 CGraphCtrl::CFontOption::CFontOption()
@@ -29,7 +27,6 @@ CGraphCtrl::CGraphCtrl()
     m_nYDecimals = 3;
     m_nXDecimals = 1;
     m_nY2Decimals = 0;
-    m_nX2Decimals = 0;
 
     // The miminum values for the range
     m_axisOptions.minimumRangeX = 0;
@@ -683,13 +680,11 @@ void CGraphCtrl::XYPlot(double* xPosition, double* yPosition, double* color, dou
             if ((color[i] - minC) < (halfC - minC))
             {
                 a = max(0, color[i] - minC) * halfC_inv;
-                //curColor = RGB(0, 255*a, 255*(1 - a));
                 curColor = RGB(255 * a, 0, 255 * (1 - a));
             }
             else
             {
                 a = max(0, color[i] - halfC) * halfC_inv;
-                //curColor = RGB(255 * a, 255 * (1 - a), 0);
                 curColor = RGB(255 * a, 0, 255 * (1 - a));
             }
         }
@@ -882,7 +877,6 @@ void CGraphCtrl::DrawTextBox(double x, double y, CString& str)
     m_dcPlot.SetTextColor(m_colors.plot);
     m_dcPlot.SetBkColor(m_colors.background);
     m_dcPlot.SetTextAlign(TA_CENTER | TA_BASELINE);
-    //m_dcPlot.ExtTextOut((rect.right + rect.left) / 2, rect.top, ETO_CLIPPED, &rect, str, NULL);
     m_dcPlot.ExtTextOut(X, Y, ETO_CLIPPED, &m_rectPlot, str, NULL);
 
     // restore the font
@@ -1662,12 +1656,11 @@ void CGraphCtrl::SetSecondRangeY(double lower, double upper, int decimals, bool 
 }
 
 /** Sets the range for the second Y-axis */
-void CGraphCtrl::SetSecondRangeX(double left, double right, int decimals, bool invalidate)
+void CGraphCtrl::SetSecondRangeX(double left, double right, int /*decimals*/, bool invalidate)
 {
     ASSERT(left < right);
     m_axisOptions.second.left = (double)left;
     m_axisOptions.second.right = (double)right;
-    m_nX2Decimals = decimals;
     if (invalidate)
     {
         InvalidateCtrl();

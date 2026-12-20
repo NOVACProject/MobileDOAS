@@ -76,8 +76,6 @@ bool OceanOpticsSpectrometerSerialInterface::SetSpectrometer(int /*spectrometerI
 
 std::string OceanOpticsSpectrometerSerialInterface::GetSerial()
 {
-    // const char* serial = m_wrapper->getSerialNumber(m_spectrometerIndex).getASCII();
-    // return std::string{ serial };
     return std::string{};
 }
 

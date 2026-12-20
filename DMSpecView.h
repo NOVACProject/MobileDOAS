@@ -48,14 +48,8 @@ public:
     /** The color of the master-channel spectrum */
     COLORREF m_Spectrum0Color;
 
-    /** The color of the fit-region of the master-channel spectrum */
-    COLORREF m_Spectrum0FitColor;
-
     /** The color of the slave-channel spectrum */
     COLORREF m_Spectrum1Color;
-
-    /** The color of the fit-region of the slave-channel spectrum */
-    COLORREF m_Spectrum1FitColor;
 
     /* Measurement points with intensity below 'intensityLimit' does not affect the column scale */
     CSliderCtrl m_intensitySliderLow;
@@ -201,7 +195,6 @@ public:
 
     afx_msg void OnMenuControlTestTheGPS();
     afx_msg void OnMenuControlRunTheGPS();
-    //afx_msg void OnUpdate_TestTheGPS(CCmdUI *pCmdUI);
 
     // Updating the interface
     afx_msg void OnUpdate_EnableOnRun(CCmdUI* pCmdUI);
@@ -224,9 +217,6 @@ public:
 
 
     virtual BOOL PreCreateWindow(CREATESTRUCT& cs);
-
-    /* Drawing of the spectrum */
-    int m_SpectrumLineWidth;
 
     /** Updates the labels explaining which color belongs to which series */
     void UpdateLegend();

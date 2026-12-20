@@ -46,7 +46,6 @@ double GetOffset(const std::vector<double>& spectrum);
 /// </summary>
 struct SpectrumSummation
 {
-    int SumInComputer = 1;
     int SumInSpectrometer = 1;
 };
 

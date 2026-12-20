@@ -274,10 +274,7 @@ void CDMSpecView::OnInitialUpdate()
 
     /* The colors for the spectrum plots */
     m_Spectrum0Color = RGB(0, 255, 0);
-    m_Spectrum0FitColor = RGB(0, 150, 0);
     m_Spectrum1Color = RGB(255, 0, 255);
-    m_Spectrum1FitColor = RGB(150, 0, 150);
-    m_SpectrumLineWidth = 1;
 
     // Fix the legend
     UpdateLegend();
@@ -502,7 +499,6 @@ LRESULT CDMSpecView::OnDrawColumn(WPARAM wParam, LPARAM lParam)
 
     if (m_realTimeRouteGraph.fVisible)
     {
-        m_realTimeRouteGraph.m_intensityLimit = dynRange * (100 - m_intensitySliderLow.GetPos());
         m_realTimeRouteGraph.DrawRouteGraph();
     }
     if (m_showFitDlg.m_isVisible)
@@ -762,7 +758,6 @@ void CDMSpecView::OnControlCountflux()
     if (s_spectrometerAcquisitionThreadIsRunning)
     {
         double flux = m_Spectrometer->GetFlux();
-        // m_Spectrometer->WriteFluxLog();
 
         CString str;
         str.Format("By now the flux is %f", flux);
@@ -1337,13 +1332,10 @@ void CDMSpecView::OnViewRealtimeroute()
         if (s_spectrometerAcquisitionThreadIsRunning)
         {
             m_realTimeRouteGraph.m_spectrometer = this->m_Spectrometer;
-            m_realTimeRouteGraph.m_intensityLimit =
-                m_Spectrometer->m_spectrometerDynRange * (100 - m_intensitySliderLow.GetPos());
         }
         else
         {
             m_realTimeRouteGraph.m_spectrometer = nullptr;
-            m_realTimeRouteGraph.m_intensityLimit = 0.25 * 4095;
         }
         m_realTimeRouteGraph.ShowWindow(SW_SHOW);
     }
@@ -1431,8 +1423,6 @@ void CDMSpecView::OnControlAddComment()
         cdlg.outputDir.Format(g_exePath);
     }
 
-    /*  cdlg.Create(IDD_COMMENT_DLG, NULL);
-      cdlg.ShowWindow(SW_SHOW);*/
     cdlg.DoModal();
 }
 

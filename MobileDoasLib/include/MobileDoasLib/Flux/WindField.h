@@ -32,8 +32,6 @@ public:
 
     /** Defining which modes of interpolation that we have access to */
     static const int INTERPOLATION_NEAREST = 0;
-    //    static const int  INTERPOLATION_LINEAR = 0;
-    //    static const int  INTERPOLATION_SPLINE = 0;
 
     /** Interpolates the wind field to the supplied positions and times.
         @param lat - the latitudes for the points to interpolate to.

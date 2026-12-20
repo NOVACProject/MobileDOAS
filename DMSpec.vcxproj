@@ -284,13 +284,11 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="BasicMath.cpp" />
     <ClCompile Include="CCalibrateInstrumentLineShape.cpp" />
     <ClCompile Include="CCalibratePixelToWavelengthDialog.cpp" />
     <ClCompile Include="CCalibratePixelToWavelengthSetupDialog.cpp" />
     <ClCompile Include="CCalibrateReferencesDialog.cpp" />
     <ClCompile Include="CCreateStandardReferencesDialog.cpp" />
-    <ClCompile Include="CLogDialog.cpp" />
     <ClCompile Include="CommentDlg.cpp" />
     <ClCompile Include="Common.cpp" />
     <ClCompile Include="Common\CSpectrum.cpp" />
@@ -312,7 +310,6 @@
     <ClCompile Include="Dialogs\ReferencePlotDlg.cpp" />
     <ClCompile Include="Dialogs\ReferencePropertiesDlg.cpp" />
     <ClCompile Include="Dialogs\SelectionDialog.cpp" />
-    <ClCompile Include="Dialogs\SimplePropertySheet.cpp" />
     <ClCompile Include="Dialogs\SpectrumInspectionDlg.cpp" />
     <ClCompile Include="Dialogs\SpectrumScaleDlg.cpp" />
     <ClCompile Include="Dialogs\SpectrumSettingsDlg.cpp" />
@@ -451,6 +448,12 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SpectralEvaluation\src\Evaluation\BasicMath.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="SpectralEvaluation\src\Evaluation\CrossSectionData.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
@@ -592,13 +595,11 @@
     <ResourceCompile Include="DMSpec.rc" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="BasicMath.h" />
     <ClInclude Include="CCalibrateInstrumentLineShape.h" />
     <ClInclude Include="CCalibratePixelToWavelengthDialog.h" />
     <ClInclude Include="CCalibratePixelToWavelengthSetupDialog.h" />
     <ClInclude Include="CCalibrateReferencesDialog.h" />
     <ClInclude Include="CCreateStandardReferencesDialog.h" />
-    <ClInclude Include="CLogDialog.h" />
     <ClInclude Include="CommentDlg.h" />
     <ClInclude Include="Common.h" />
     <ClInclude Include="Common\CSpectrum.h" />
@@ -620,7 +621,6 @@
     <ClInclude Include="Dialogs\ReferencePlotDlg.h" />
     <ClInclude Include="Dialogs\ReferencePropertiesDlg.h" />
     <ClInclude Include="Dialogs\SelectionDialog.h" />
-    <ClInclude Include="Dialogs\SimplePropertySheet.h" />
     <ClInclude Include="Dialogs\SpectrumInspectionDlg.h" />
     <ClInclude Include="Dialogs\SpectrumScaleDlg.h" />
     <ClInclude Include="Dialogs\SpectrumSettingsDlg.h" />

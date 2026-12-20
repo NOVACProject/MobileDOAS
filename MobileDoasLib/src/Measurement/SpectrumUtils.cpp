@@ -177,7 +177,6 @@ int CountRound(long timeResolution, long integrationTimeMs, long readoutDelay, l
         }
     }
 
-    result.SumInComputer = nRound;
     result.SumInSpectrometer = sumOne;
 
     return nRound;

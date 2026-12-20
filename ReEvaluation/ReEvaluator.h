@@ -74,11 +74,10 @@ public:
     double m_evResult[MAX_N_REFERENCES][6];
 
     // handling the shift and squeeze
-    double optimumShift, optimumShiftError;
-    double optimumSqueeze, optimumSqueezeError;
+    double optimumShift;
+    double optimumSqueeze;
 
     // the wavelength calibration
-    bool m_includePreCalSky;
     CString m_calibSky;
 
     // The average of the residuals, shows if there is something that has been forgotten

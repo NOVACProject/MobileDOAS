@@ -197,15 +197,6 @@ int CSpectrometer::Scan(int sumInComputer, int sumInSpectrometer, mobiledoas::Me
 
     // Check the status of the last readout
     // TODO: Check how to do this with the SpectrometerInterface
-    // WrapperExtensions ext = m_wrapper.getWrapperExtensions();
-    // if (!ext.isSpectrumValid(m_spectrometerIndex))
-    // {
-    //     if (IsSpectrometerDisconnected())
-    //     {
-    //         ReconnectWithSpectrometer();
-    //     }
-    //     return 0;
-    // }
 
     return 0;
 }

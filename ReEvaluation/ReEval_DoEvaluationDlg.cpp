@@ -73,7 +73,6 @@ void CReEval_DoEvaluationDlg::OnBnClickedDoEvaluation()
     m_cancelButton.EnableWindow(TRUE);
     m_btnDoEvaluation.EnableWindow(FALSE);
 
-//UpdateData(FALSE);
 }
 
 LRESULT CReEval_DoEvaluationDlg::OnProgress(WPARAM wp, LPARAM lp)
