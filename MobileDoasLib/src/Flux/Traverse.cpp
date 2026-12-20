@@ -159,7 +159,6 @@ double CTraverse::GetTotalFlux(double windSpeed, double windDirection)
         part of the traverse contains at least one data point */
     if (m_lowIndex >= m_highIndex)
     {
-        // MessageBox(NULL, "No data points with valid GPS data found. No Flux could be calculated", "Error", MB_OK);
         return 0.0;
     }
 
@@ -276,7 +275,6 @@ int CTraverse::GetPlumeCenter(double srclat, double srclon, double* maxBuffer, d
     maxColumn = 0.0;
     avIndex = 0;
     maxIndex = 0;
-    //offset = -27;
     for (n = 0; n < m_recordNum; n++)
     {
         sumColumn += tmpColumn[n];

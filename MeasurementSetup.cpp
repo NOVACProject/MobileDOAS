@@ -43,14 +43,6 @@ CSpectrometer* CreateSpectrometer(SPECTROMETER_MODE measurementMode, CView& main
     }
 
     // TODO: use the conf->m_spectrometerConnection such that we can know if the connection is via USB or Serial.
-    // That determines which SpectrometerInterface to instantiate..
-    //if (!m_connectViaUsb) {
-    //    // serial.isRunning = &m_isRunning;
-    //    auto spec = std::make_unique<mobiledoas::OceanOpticsSpectrometerSerialInterface>();
-    //    spec->SetBaudrate(m_conf->m_baudrate);
-    //    spec->SetPort(m_conf->m_serialPort);
-    //    m_spectrometer = std::move(spec);
-    //}
 
     auto allInterfaces = mobiledoas::ListSpectrometerInterfaces(connectionType);
 

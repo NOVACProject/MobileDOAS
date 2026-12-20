@@ -100,9 +100,6 @@ bool CSerialConnection::Init()
 
     if (hComm == INVALID_HANDLE_VALUE)
     {
-        //CString msg;
-        //msg.Format("Could not open serial port: %s", serialPort);
-        //MessageBox(NULL, msg,  "Error", MB_OK);
         hComm = nullptr;
         return false;
     }
@@ -204,7 +201,6 @@ long CSerialConnection::Read(void* ptBuf, long byteNum)
     int ret = SetCommTimeouts(hComm, &timeouts);
     if (0 == ret || (nullptr != isRunning && *isRunning == false))
     {
-        //    MessageBox(NULL,TEXT("Error setting time-outs in ReadSerial."),TEXT("ERROR"),MB_OK);
         return 0;
     }
 

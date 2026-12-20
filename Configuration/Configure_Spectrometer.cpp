@@ -60,10 +60,6 @@ void CConfigure_Spectrometer::DoDataExchange(CDataExchange* pDX)
     // The time resolution
     DDX_Control(pDX, IDC_EDIT_TIMERESOLUTION, m_editTimeResolution);
 
-    // The saturation range for adaptive mode
-    //DDX_Control(pDX, IDC_EDIT_SATURATION_LOW, m_conf->m_saturationLow);
-    //DDX_Control(pDX, IDC_EDIT_SATURATION_HIGH, m_conf->m_saturationHigh);
-
     // The removal of the offset
     DDX_Control(pDX, IDC_EDIT_OFFSETFROM, m_editOffsetFrom);
     DDX_Control(pDX, IDC_EDIT_OFFSETTO, m_editOffsetTo);

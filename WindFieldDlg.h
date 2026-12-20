@@ -97,4 +97,3 @@ public:
     int m_useTimeShift;
     int m_timeShift;
 };
-//}

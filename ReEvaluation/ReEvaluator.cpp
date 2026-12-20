@@ -890,22 +890,6 @@ bool CReEvaluator::ReadSkySpectrum(CSpectrum& spec, int channel)
     //// if the sky spectrum is 'sky_0.STD'
     if (m_settings.m_skySelection == USE_SKY_FIRST)
     {
-        //CString specFileName;
-        //specFileName.Format("%s\\sky_%1d.STD", m_specFileDir, channel); // the file name
-        //if(CSpectrumIO::readSTDFile(specFileName, &spec)){
-        //  specFileName.Format("%s\\sky.STD", m_specFileDir); // the file name
-        //  if(CSpectrumIO::readSTDFile(specFileName, &spec)){
-        //      CString message;
-        //      message.Format("Cannot read spectrum %s. Evaluation stopped.", specFileName);
-        //      MessageBox(NULL, message, "Error", MB_OK);
-        //      return false;
-        //  }
-        //}
-        //if(m_mainView != nullptr){
-        //  m_statusMsg.Format("Read Sky spectrum");
-        //  m_mainView->PostMessage(WM_STATUS);
-        //}
-        //return true;
         return ReadSpectrumFromFile(spec, "sky", channel);
     }
 

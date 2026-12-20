@@ -195,7 +195,6 @@ public:
 
     afx_msg void OnMenuControlTestTheGPS();
     afx_msg void OnMenuControlRunTheGPS();
-    //afx_msg void OnUpdate_TestTheGPS(CCmdUI *pCmdUI);
 
     // Updating the interface
     afx_msg void OnUpdate_EnableOnRun(CCmdUI* pCmdUI);

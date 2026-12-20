@@ -29,17 +29,6 @@ void CFluxPathListBox::OnContextMenu(CWnd* pWnd, CPoint point)
     CMenu* pPopup = menu.GetSubMenu(0);
     ASSERT(pPopup != nullptr);
 
-    int selected = this->GetCurSel();
-    if (selected == LB_ERR)
-    {
-        /* no selection made */
-        pPopup->EnableMenuItem(ID_RELOAD_LOGFILE, MF_DISABLED | MF_GRAYED);
-    }
-    else
-    {
-        pPopup->EnableMenuItem(ID_RELOAD_LOGFILE, MF_ENABLED);
-    }
-
     pPopup->TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, m_parentWindow);
 }
 void CFluxPathListBox::UpdateWidth()

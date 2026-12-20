@@ -5,7 +5,7 @@
 //////////////////////////////////////////////////////////////////////
 
 
-#include "../BasicMath.h"
+#include <SpectralEvaluation/Evaluation/BasicMath.h>
 #include "../FIT\Vector.h" // Added by ClassView
 
 #include "FitWindow.h"

@@ -758,7 +758,6 @@ void CDMSpecView::OnControlCountflux()
     if (s_spectrometerAcquisitionThreadIsRunning)
     {
         double flux = m_Spectrometer->GetFlux();
-        // m_Spectrometer->WriteFluxLog();
 
         CString str;
         str.Format("By now the flux is %f", flux);
@@ -1424,8 +1423,6 @@ void CDMSpecView::OnControlAddComment()
         cdlg.outputDir.Format(g_exePath);
     }
 
-    /*  cdlg.Create(IDD_COMMENT_DLG, NULL);
-      cdlg.ShowWindow(SW_SHOW);*/
     cdlg.DoModal();
 }
 

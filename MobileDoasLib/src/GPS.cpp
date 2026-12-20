@@ -22,10 +22,7 @@ CGPS::CGPS(const char* pCOMPort, long pBaudrate, std::string& outputDirectory)
     serial.SetBaudrate(pBaudrate);
     serial.SetPort(pCOMPort);
 
-    if (!Connect())
-    {
-        // MessageBox(nullptr, "Could not communicate with GPS. No GPS-data can be retrieved!", "Error", MB_OK | MB_SYSTEMMODAL);
-    }
+    Connect();
 }
 
 CGPS::CGPS(CSerialConnection&& serial)
@@ -90,7 +87,6 @@ bool CGPS::ReadGPS()
     do
     {
         long cnt = 0;
-        // serial.FlushSerialPort(10);
         if (serial.Check(2000))
         {
             while (serial.Check(100) && cnt < bytesToRead)

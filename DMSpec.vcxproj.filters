@@ -195,9 +195,6 @@
     <ClCompile Include="GridCtrl\TitleTip.cpp">
       <Filter>Source Files\GridCtrl</Filter>
     </ClCompile>
-    <ClCompile Include="BasicMath.cpp">
-      <Filter>Source Files\Fit</Filter>
-    </ClCompile>
     <ClCompile Include="CommentDlg.cpp">
       <Filter>Source Files\Dialogs</Filter>
     </ClCompile>
@@ -317,6 +314,9 @@
     </ClCompile>
     <ClCompile Include="Common\CSpectrum.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SpectralEvaluation\src\Evaluation\BasicMath.cpp">
+      <Filter>Source Files\SpectralEvaluation</Filter>
     </ClCompile>
     <ClCompile Include="SpectralEvaluation\src\Evaluation\CrossSectionData.cpp">
       <Filter>Source Files\SpectralEvaluation</Filter>
@@ -566,9 +566,6 @@
       <Filter>Header Files\Fit</Filter>
     </ClInclude>
     <ClInclude Include="Fit\BandedMatrix.h">
-      <Filter>Header Files\Fit</Filter>
-    </ClInclude>
-    <ClInclude Include="BasicMath.h">
       <Filter>Header Files\Fit</Filter>
     </ClInclude>
     <ClInclude Include="Fit\ConstFunction.h">

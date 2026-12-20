@@ -141,14 +141,6 @@ void CConfigure_Evaluation::PopulateReferenceFileControl()
     // make sure that there's always one empty line at the end
     m_referenceGrid.SetRowCount(window.nRef + 2);
 
-    //// if there's no references defined
-    //if(window.nRef == 0){
-    //  m_btnRefProp.EnableWindow(FALSE);
-    //  m_btnRemoveRef.EnableWindow(FALSE);
-    //}else{
-    //  m_btnRefProp.EnableWindow(TRUE);
-    //  m_btnRemoveRef.EnableWindow(TRUE);
-    //}
     int i;
     for (i = 0; i < window.nRef; i++)
     {
@@ -173,9 +165,6 @@ void CConfigure_Evaluation::PopulateReferenceFileControl()
             m_referenceGrid.SetItemTextFmt(1 + i, 2, "linked to %.2lf", ref.m_shiftValue);
         }
 
-        //if(ref.m_shiftOption == novac::SHIFT_TYPE::SHIFT_LIMIT)
-        //  m_referenceGrid.SetItemTextFmt(1 + i, 2, "limited to %.2lf", ref.m_shiftValue);
-
         if (ref.m_squeezeOption == novac::SHIFT_TYPE::SHIFT_FREE)
         {
             m_referenceGrid.SetItemTextFmt(1 + i, 3, "free");
@@ -191,8 +180,6 @@ void CConfigure_Evaluation::PopulateReferenceFileControl()
             m_referenceGrid.SetItemTextFmt(1 + i, 3, "linked to %.2lf", ref.m_squeezeValue);
         }
 
-        //if(ref.m_squeezeOption == novac::SHIFT_TYPE::SHIFT_LIMIT)
-    //    m_referenceGrid.SetItemTextFmt(1 + i, 3, "limited to %.2lf", ref.m_squeezeValue);
     }
 
     // make sure that the last line is clear
@@ -345,7 +332,6 @@ void CConfigure_Evaluation::PopulateWindowList()
         m_windowList.AddString(m_conf->m_fitWindow[i].name);
     }
 
-    //m_windowList.SetCurSel(0);
 }
 
 void CConfigure_Evaluation::SaveData()

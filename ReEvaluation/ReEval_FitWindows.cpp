@@ -399,9 +399,6 @@ void CReEval_FitWindowsDlg::PopulateWindowList()
 {
     this->m_windowList.ResetContent(); // clear the list
 
-    //for(int i = 0; i < m_reeval->m_windowNum; ++i){
-    //  m_windowList.AddString(m_reeval->m_settings.m_window[i].name);
-    //}
     m_windowList.AddString(m_reeval->m_settings.m_window.name);
 
     m_windowList.SetCurSel(0);

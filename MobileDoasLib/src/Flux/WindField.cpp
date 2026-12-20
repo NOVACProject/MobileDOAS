@@ -371,14 +371,11 @@ int CWindField::Interpolate(const double* lat, const double* lon, const mobiledo
             {
                 if (times[k].hour + 1 - m_timeShift < 0)
                 {
-                    // str.Format("Cannot time-shift %d hours. That would give negative hours. Quitting", m_timeShift);
-                    // MessageBox(NULL, str, "Error", MB_OK);
                     return 0;
                 }
                 hours[nHours++] = times[k].hour + 1 - m_timeShift;
                 if (nHours > 25)
                 {
-                    // MessageBox(NULL, "Too large timespan of traverse, cannot interpolate windfield", "Error", MB_OK);
                     return 0;
                 }
             }

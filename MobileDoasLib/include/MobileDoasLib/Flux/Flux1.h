@@ -27,7 +27,6 @@ public:
 
 
     /* managing the data */
-    void Reset();
     bool hasValidGPS(int file = -1);
 
     // --------  Reading the files --------

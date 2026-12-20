@@ -146,8 +146,6 @@ BOOL CRouteDlg::OnInitDialog()
     m_gpsPlot.Create(WS_VISIBLE | WS_CHILD, rect, this);
     memcpy(&m_gpsPlot.rect, &rect, sizeof(CRect));
     m_gpsPlot.parentWnd = this;
-    //  m_gpsPlot.SetBackgroundColor(RGB(0, 0, 0)) ;
-    //  m_gpsPlot.SetGridColor(RGB(255,255,255));
     m_gpsPlot.EnableGridLinesX(true);
     m_gpsPlot.SetMarginSpace(0.05f);
 
@@ -799,13 +797,11 @@ void CRouteDlg::OnChangeColorScale_Default()
 
 void CRouteDlg::OnGridIncrease()
 {
-    //m_gpsPlot.IncreaseGridDensity();
     DrawRouteGraph();
 }
 
 void CRouteDlg::OnGridDecrease()
 {
-    //  m_gpsPlot.DecreaseGridDensity();
     DrawRouteGraph();
 }
 

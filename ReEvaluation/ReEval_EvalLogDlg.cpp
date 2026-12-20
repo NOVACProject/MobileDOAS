@@ -211,8 +211,6 @@ BOOL CReEval_EvalLogDlg::OnInitDialog()
     m_ColumnPlot.SetSecondRangeY(0, 100, 0);
     m_ColumnPlot.CleanPlot();
 
-    //  m_ignoreDarkCheck.SetCheck(m_reeval->m_fIgnoreDark);
-
     if (strlen(m_reeval->m_evalLogFileName) != 0)
     {
         DrawColumn();
