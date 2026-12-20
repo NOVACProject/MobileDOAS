@@ -44,7 +44,6 @@ CFlux::CFlux()
     m_windAngle = 210;
     plumeWidth = 0;
     traverseLength = 0;
-    spectraInPlume = 0;
 
     fCreateAdditionalLog = false;
 }
@@ -361,13 +360,11 @@ long CFlux::GetDynamicRange()
     return m_traverse[m_curTraverse]->m_dynRange;
 }
 
-void CFlux::SetParams(double pSpeed, double pAngle, double pLat, double pLon, long pLowIndex, long pHighIndex,
+void CFlux::SetParams(double pSpeed, double pAngle, double /*pLat*/, double /*pLon*/, long pLowIndex, long pHighIndex,
                       double pOffset)
 {
     m_windSpeed = pSpeed;
     m_windAngle = pAngle;
-    m_srcLatitude = pLat * DEGREETORAD;
-    m_srcLongitude = pLon * DEGREETORAD;
     m_traverse[m_curTraverse]->m_lowIndex = pLowIndex;
     m_traverse[m_curTraverse]->m_highIndex = pHighIndex;
     m_traverse[m_curTraverse]->m_Offset = pOffset;
@@ -399,7 +396,6 @@ int CFlux::ReadSettingFile(std::string filename, long /*fileIndex*/, int& nChann
 
     char msg[200];
     nChannels = 1;
-    m_lastRefFileNum = 0;
 
     int result = 0;
     FILE* fil = fopen(filename.c_str(), "r");
@@ -449,24 +445,6 @@ int CFlux::ReadSettingFile(std::string filename, long /*fileIndex*/, int& nChann
             {
                 pt = strstr(txt, "=");
                 sscanf(&pt[1], "%ld", &m_lastFitTo);
-            }
-
-            if (pt = strstr(txt, "REFFILE="))
-            {
-                char buffer[4096];
-                pt = strstr(txt, "=");
-                if (0 < sscanf(&pt[1], "%4095s", &buffer))
-                {
-                    char* lastBackslash = strrchr(buffer, '\\');
-                    if (lastBackslash == nullptr)
-                    {
-                        m_lastRefFile[m_lastRefFileNum++] = buffer;
-                    }
-                    else
-                    {
-                        m_lastRefFile[m_lastRefFileNum++] = lastBackslash + 1;
-                    }
-                }
             }
 
             if (pt = strstr(txt, "VERSION="))

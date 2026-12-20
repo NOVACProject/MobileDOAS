@@ -23,7 +23,6 @@ CPostPlumeHeightDlg::CPostPlumeHeightDlg(CWnd* pParent /*=NULL*/)
         this->m_OriginalSeries[k] = nullptr;
         this->m_PreparedSeries[k] = nullptr;
     }
-    m_automatic = false;
     m_sourceLat = 0.0;
     m_sourceLon = 0.0;
 }
@@ -75,15 +74,11 @@ void CPostPlumeHeightDlg::OnBrowseEvallogSeries1()
     // Read the newly opened evaluation-log
     if (ReadEvaluationLog(0))
     {
-        m_automatic = true;
-
         // Update the text on the screen
         SetDlgItemText(IDC_EDIT_EVALLOG_SERIES1, m_evalLog[0]);
 
         // Redraw the screen
         DrawColumn();
-
-        m_automatic = false;
     }
 }
 
@@ -101,15 +96,11 @@ void CPostPlumeHeightDlg::OnBrowseEvallogSeries2()
     // Read the newly opened evaluation-log
     if (ReadEvaluationLog(1))
     {
-        m_automatic = true;
-
         // Update the text on the screen
         SetDlgItemText(IDC_EDIT_EVALLOG_SERIES2, m_evalLog[1]);
 
         // Redraw the screen
         DrawColumn();
-
-        m_automatic = false;
     }
 }
 

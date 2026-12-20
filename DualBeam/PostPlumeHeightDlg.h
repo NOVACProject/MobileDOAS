@@ -57,10 +57,6 @@ private:
     /** The colors for the time-series */
     COLORREF m_colorSeries[MAX_N_SERIES];
 
-    /** Used to separate when the user changes an interface item or when
-            the program does */
-    bool m_automatic;
-
     /** The currently opened evaluation - logs, one per series*/
     CString m_evalLog[MAX_N_SERIES];
 

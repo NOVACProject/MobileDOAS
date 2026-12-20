@@ -85,8 +85,6 @@ protected:
     LRESULT OnEndEditLandMarkPosition(WPARAM wParam, LPARAM lParam);
     DECLARE_MESSAGE_MAP()
 public:
-    double m_curLatitude;
-
     /** The route which is selected when the dialog is opened */
     int m_initalSelection;
 

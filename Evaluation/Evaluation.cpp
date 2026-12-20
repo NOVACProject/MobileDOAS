@@ -404,14 +404,6 @@ BOOL CEvaluation::ReadRefList(CString* refFileList, int iNumFile, int sumChn)
     return TRUE;
 }
 
-void CEvaluation::SetParameters(int fitLow, int fitHigh, int polynomOrder, int lowPassFilter)
-{
-    m_window.fitLow = fitLow;
-    m_window.fitHigh = fitHigh;
-    m_window.polyOrder = polynomOrder;
-    this->m_lowPassFiltering = lowPassFilter;
-}
-
 /** Sets the fit window to use */
 void CEvaluation::SetFitWindow(const CFitWindow& window)
 {

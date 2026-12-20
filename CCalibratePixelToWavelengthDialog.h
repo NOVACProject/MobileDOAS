@@ -94,7 +94,6 @@ public:
     afx_msg void OnClickedButtonRun();
     afx_msg void OnClickedButtonSaveCalibration();
     afx_msg void OnClickedButtonSaveReferences();
-    // afx_msg void OnBnClickedButtonViewLog();
     afx_msg void OnSelchangeListGraphType();
     afx_msg void OnBnClickedSetupWavelengthCalibration();
 

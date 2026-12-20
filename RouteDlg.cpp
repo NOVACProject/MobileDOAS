@@ -27,7 +27,6 @@ static char THIS_FILE[] = __FILE__;
 
 CRouteDlg::CRouteDlg(CWnd* pParent /*=NULL*/)
     : CDialog(CRouteDlg::IDD, pParent)
-    , m_curLatitude(0)
     , m_selectedDisplay(0)
 {
     m_showSource = 0;

@@ -29,7 +29,6 @@ CGraphCtrl::CGraphCtrl()
     m_nYDecimals = 3;
     m_nXDecimals = 1;
     m_nY2Decimals = 0;
-    m_nX2Decimals = 0;
 
     // The miminum values for the range
     m_axisOptions.minimumRangeX = 0;
@@ -1662,12 +1661,11 @@ void CGraphCtrl::SetSecondRangeY(double lower, double upper, int decimals, bool 
 }
 
 /** Sets the range for the second Y-axis */
-void CGraphCtrl::SetSecondRangeX(double left, double right, int decimals, bool invalidate)
+void CGraphCtrl::SetSecondRangeX(double left, double right, int /*decimals*/, bool invalidate)
 {
     ASSERT(left < right);
     m_axisOptions.second.left = (double)left;
     m_axisOptions.second.right = (double)right;
-    m_nX2Decimals = decimals;
     if (invalidate)
     {
         InvalidateCtrl();

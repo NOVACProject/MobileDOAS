@@ -13,7 +13,6 @@ IMPLEMENT_DYNAMIC(CReEval_SkyDlg, CPropertyPage)
 CReEval_SkyDlg::CReEval_SkyDlg()
     : CPropertyPage(CReEval_SkyDlg::IDD)
 {
-    m_numSky = 0;
 }
 
 CReEval_SkyDlg::~CReEval_SkyDlg()

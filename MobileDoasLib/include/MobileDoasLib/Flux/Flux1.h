@@ -84,14 +84,9 @@ public:
     /** Interpolates the wind field to the currently selected traverse */
     void InterpolateWindField(int layer);
 
-    /* the source */
-    double m_srcLatitude;
-    double m_srcLongitude;
-
     /* information about the traverse - calculated at the same time as the flux */
     double plumeWidth;
     double traverseLength;
-    long spectraInPlume;
 
 private:
     /** Temporary variables, used for reading and parsing the log files */
@@ -101,8 +96,6 @@ private:
     long m_lastDynamicRange;
     long m_lastFitFrom;
     long m_lastFitTo;
-    std::string m_lastRefFile[20];
-    long m_lastRefFileNum;
 
 
     /** Assign a read value to the corresponding array

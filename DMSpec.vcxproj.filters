@@ -228,9 +228,6 @@
     <ClCompile Include="ShowFitDlg.cpp">
       <Filter>Source Files\Dialogs</Filter>
     </ClCompile>
-    <ClCompile Include="Dialogs\SimplePropertySheet.cpp">
-      <Filter>Source Files\Dialogs</Filter>
-    </ClCompile>
     <ClCompile Include="SourceSelectionDlg.cpp">
       <Filter>Source Files\Dialogs</Filter>
     </ClCompile>
@@ -401,9 +398,6 @@
     </ClCompile>
     <ClCompile Include="SpectralEvaluation\src\Calibration\StandardCrossSectionSetup.cpp">
       <Filter>Source Files\SpectralEvaluation\Calibration</Filter>
-    </ClCompile>
-    <ClCompile Include="CLogDialog.cpp">
-      <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="SpectralEvaluation\src\Log.cpp">
       <Filter>Source Files\SpectralEvaluation</Filter>
@@ -697,9 +691,6 @@
     <ClInclude Include="Dialogs\SelectionDialog.h">
       <Filter>Header Files\Dialogs</Filter>
     </ClInclude>
-    <ClInclude Include="Dialogs\SimplePropertySheet.h">
-      <Filter>Header Files\Dialogs</Filter>
-    </ClInclude>
     <ClInclude Include="SourceSelectionDlg.h">
       <Filter>Header Files\Dialogs</Filter>
     </ClInclude>
@@ -794,9 +785,6 @@
       <Filter>Header Files\Dialogs</Filter>
     </ClInclude>
     <ClInclude Include="CCreateStandardReferencesDialog.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="CLogDialog.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Configuration\Configure_Calibration.h">

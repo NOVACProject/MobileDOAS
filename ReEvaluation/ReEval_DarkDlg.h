@@ -34,8 +34,6 @@ protected:
     DECLARE_MESSAGE_MAP()
 
 private:
-    int m_numDarkSpectra;
-
     CStatic m_graphBoundary;
     Graph::CGraphCtrl m_offsetPlot;
 

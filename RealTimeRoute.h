@@ -35,8 +35,6 @@ protected:
 public:
     bool fVisible;
 
-    double m_intensityLimit; // points with intensity below 'm_intensityLimit' will not be shown
-
     CSpectrometer* m_spectrometer;
 
     virtual BOOL OnInitDialog();

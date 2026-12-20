@@ -14,8 +14,6 @@ IMPLEMENT_DYNAMIC(CReEval_DarkDlg, CPropertyPage)
 CReEval_DarkDlg::CReEval_DarkDlg()
     : CPropertyPage(CReEval_DarkDlg::IDD)
 {
-    m_numDarkSpectra = 0;
-
     this->pReEvalThread = nullptr;
 }
 

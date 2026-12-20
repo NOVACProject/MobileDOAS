@@ -45,12 +45,9 @@ CReEvaluator::CReEvaluator(void)
 
     // handling the shift and squeeze
     optimumShift = 1;
-    optimumShiftError = 0;
     optimumSqueeze = 1;
-    optimumSqueezeError = 0;
 
     // the wavelength calibration
-    m_includePreCalSky = false;
     m_calibSky.Format("");
 
     m_progress = 0;
@@ -1429,9 +1426,7 @@ bool CReEvaluator::FindOptimalShiftAndSqueeze(Evaluation::CEvaluation& evaluator
 
     // extract the result
     optimumShift = evResult.shift;
-    optimumShiftError = evResult.shiftError;
     optimumSqueeze = evResult.squeeze;
-    optimumSqueezeError = evResult.squeezeError;
 
     // send a message about the progress
     if (m_mainView != nullptr)

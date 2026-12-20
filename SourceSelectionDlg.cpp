@@ -77,7 +77,6 @@ BOOL CSourceSelectionDlg::OnInitDialog()
     }
 
     /* make the selection */
-    this->m_selectedAlt = m_alt[0];
     this->m_selectedLat = m_lat[0];
     this->m_selectedLon = m_lon[0];
     this->m_selectedSite.Format(m_siteName[0]);
@@ -168,7 +167,6 @@ void CSourceSelectionDlg::OnBnClickedOk()
 
     if (nRowsSelected <= 0)
     { /* nothing selected*/
-        this->m_selectedAlt = -1;
         this->m_selectedLat = -1;
         this->m_selectedLon = -1;
         this->m_selectedSite.Format("");
@@ -183,9 +181,6 @@ void CSourceSelectionDlg::OnBnClickedOk()
 
         cell = m_grid.GetCell(minRowSelect, 2);
         this->m_selectedLon = atof(cell->GetText());
-
-        cell = m_grid.GetCell(minRowSelect, 3);
-        this->m_selectedAlt = atof(cell->GetText());
     }
 
 

@@ -28,9 +28,6 @@ protected:
 
     DECLARE_MESSAGE_MAP()
 
-private:
-    int m_numSky;
-
 public:
     afx_msg void OnBrowseForSky();
     afx_msg void OnBrowseForDark();

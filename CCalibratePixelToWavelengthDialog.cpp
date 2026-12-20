@@ -108,7 +108,6 @@ BEGIN_MESSAGE_MAP(CCalibratePixelToWavelengthDialog, CPropertyPage)
     ON_LBN_SELCHANGE(IDC_LIST_GRAPH_TYPE, &CCalibratePixelToWavelengthDialog::OnSelchangeListGraphType)
     ON_BN_CLICKED(IDC_BUTTON_SETUP_WAVELENGTH_CALIBRATION,
                   &CCalibratePixelToWavelengthDialog::OnBnClickedSetupWavelengthCalibration)
-// ON_BN_CLICKED(IDC_BUTTON_VIEW_LOG, &CCalibratePixelToWavelengthDialog::OnBnClickedButtonViewLog)
 END_MESSAGE_MAP()
 
 // Persisting the setup to file
@@ -736,14 +735,6 @@ void CCalibratePixelToWavelengthDialog::OnBnClickedSetupWavelengthCalibration()
     CCalibratePixelToWavelengthSetupDialog setupDlg{&m_setup, m_standardCrossSections};
     setupDlg.DoModal();
 }
-
-/*
-void CCalibratePixelToWavelengthDialog::OnBnClickedButtonViewLog()
-{
-    CLogDialog logDialog{m_controller->m_log};
-    logDialog.DoModal();
-}
-*/
 
 void CCalibratePixelToWavelengthDialog::UpdateGreenLegend(bool show, const char* message)
 {
